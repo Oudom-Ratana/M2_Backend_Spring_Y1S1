@@ -28,10 +28,18 @@ public class UserServiceImpl implements UserService {
     @Override
     public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize) {
         Pageable pageable = PageRequest.of(pageNumber, pageSize);
-
         return userRepository.findAll(pageable)
                 .map(userMapper::mapUserToUserResponse);
     }
+
+//    @Override
+//    public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize) {
+//        Pageable pageable =  PageRequest.of(pageNumber, pageSize);
+//
+//        return userRepository.findAll(pageable)
+//                .map(userMapper::mapUserToUserResponse);
+//    }
+
 
     @Override
     public List<UserResponse> getAll() {

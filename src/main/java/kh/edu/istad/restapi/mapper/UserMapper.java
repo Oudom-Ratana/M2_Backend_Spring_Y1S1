@@ -8,3 +8,4 @@ import org.mapstruct.Mapper;
 public interface UserMapper {
     UserResponse mapUserToUserResponse(User user);
 }
+
