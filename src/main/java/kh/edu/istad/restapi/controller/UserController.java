@@ -1,6 +1,7 @@
 package kh.edu.istad.restapi.controller;
 
 import kh.edu.istad.restapi.dto.CreateUserRequest;
+import kh.edu.istad.restapi.dto.UserCreateRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
 import kh.edu.istad.restapi.model.User;
 import kh.edu.istad.restapi.service.UserService;
@@ -46,7 +47,7 @@ public class UserController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-        public User createUser(@RequestBody CreateUserRequest request){
+        public UserResponse create(@RequestBody UserCreateRequest request){
         return userService.create(request);
     }
 
