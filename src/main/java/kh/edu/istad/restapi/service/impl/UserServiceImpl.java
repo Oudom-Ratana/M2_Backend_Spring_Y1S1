@@ -3,6 +3,7 @@ package kh.edu.istad.restapi.service.impl;
 import kh.edu.istad.restapi.dto.CreateUserRequest;
 import kh.edu.istad.restapi.dto.UserCreateRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
+import kh.edu.istad.restapi.dto.UserUpdateRequest;
 import kh.edu.istad.restapi.mapper.UserMapper;
 import kh.edu.istad.restapi.model.User;
 import kh.edu.istad.restapi.repository.UserRepository;
@@ -62,6 +63,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse create(UserCreateRequest request) {
+
+        userRepository.findByUsername(request.username())
+                .ifPresent(user -> {throw new ResponseStatusException(
+                        HttpStatus.CONFLICT, "Username already exist! Try again Super man"
+                );});
+
         User user = userMapper.mapUserCreateRequestToUser(request);
         user.setIsActive(true);
 
@@ -73,6 +80,27 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void deleteById(UUID id) {
-        userRepository.deleteById(id);
+//        userRepository.deleteById(id);
+        User deleteUser = userRepository.findById(id)
+                .orElseThrow(()-> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User Not Found!"
+                ));
+        userRepository.delete(deleteUser);
+    }
+
+    @Override
+    public UserResponse updateById(UUID id, UserUpdateRequest update) {
+        User updateUser = userRepository.findById(id)
+                .orElseThrow(()-> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User Not found by ID"
+                ));
+        updateUser.setName(update.name());
+        updateUser.setIsActive(update.isActive());
+
+
+        User updatedUser = userRepository.save(updateUser);
+
+        return userMapper.mapUserToUserResponse(updatedUser);
+
     }
 }

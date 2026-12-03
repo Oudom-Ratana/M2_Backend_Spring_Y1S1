@@ -1,8 +1,10 @@
 package kh.edu.istad.restapi.controller;
 
+import jakarta.websocket.server.PathParam;
 import kh.edu.istad.restapi.dto.CreateUserRequest;
 import kh.edu.istad.restapi.dto.UserCreateRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
+import kh.edu.istad.restapi.dto.UserUpdateRequest;
 import kh.edu.istad.restapi.model.User;
 import kh.edu.istad.restapi.service.UserService;
 import org.springframework.data.domain.Page;
@@ -50,7 +52,15 @@ public class UserController {
         public UserResponse create(@RequestBody UserCreateRequest request){
         return userService.create(request);
     }
+    @PutMapping("/{id}")
+    public UserResponse updateUserById(
+            @PathVariable UUID id,
+            @RequestBody UserUpdateRequest updateRequest
+            ){
+        return userService.updateById(id,updateRequest);
+    }
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
     public void deleteUserById(@PathVariable UUID id){
         userService.deleteById(id);
